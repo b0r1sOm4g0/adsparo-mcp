@@ -3,7 +3,7 @@
 [![MCP Standard](https://img.shields.io/badge/MCP-Protocol-blue.svg)](https://modelcontextprotocol.io)
 [![Runtime](https://img.shields.io/badge/Node.js-22+-green.svg)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Storefront](https://img.shields.io/badge/Marketplace-Wise%20Tools-purple.svg)](https://mcpmarket.com/sellers/wisetools)
+[![Storefront](https://img.shields.io/badge/Storefront-Wise%20Tools-purple.svg)](https://wisetools.gumroad.com/)
 
 > **Open source and free.** Let Claude, Cursor or any MCP agent search the Adsparo ad library and pull back copy, advertisers, landing pages and dates. It drives a dedicated Chromium window through your own Adsparo login.
 
@@ -127,7 +127,7 @@ The **Ad Intelligence Competitor Spy** skill turns the raw results into a media 
 
 It works in Claude Code, Codex and Cursor, and the package includes a setup guide.
 
-👉 **[Get the skill on Gumroad](https://wisetools.gumroad.com/l/adsparo-mcp-toolkit)** · [Storefront on MCP Market](https://mcpmarket.com/sellers/wisetools)
+👉 **[Get the skill on Gumroad ($9)](https://wisetools.gumroad.com/l/adsparo-mcp-toolkit)** · [Wise Tools storefront](https://wisetools.gumroad.com/)
 
 Buying the skill is optional: the MCP server above stays free.
 
