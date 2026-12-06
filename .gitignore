@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Dados de perfil e sessão local (caso configurados na pasta local)
+evidence/
+session.json
+browser-profile/

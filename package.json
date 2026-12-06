@@ -1,0 +1,27 @@
+{
+  "name": "adsparo-mcp",
+  "version": "1.1.0",
+  "description": "Open-source MCP server for Adsparo ad intelligence automation with Playwright",
+  "license": "MIT",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "adsparo-mcp": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "playwright": "1.64.1",
+    "zod": "^3.25.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/b0r1sOm4g0/adsparo-mcp.git"
+  },
+  "homepage": "https://github.com/b0r1sOm4g0/adsparo-mcp#readme"
+}

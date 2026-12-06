@@ -1,101 +1,172 @@
-# 🚀 Adsparo MCP — Competitor Ad Intelligence & Creative Spy
+# 🚀 Adsparo MCP — Competitor Ad Intelligence for AI Agents
 
 [![MCP Standard](https://img.shields.io/badge/MCP-Protocol-blue.svg)](https://modelcontextprotocol.io)
 [![Runtime](https://img.shields.io/badge/Node.js-22+-green.svg)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Storefront](https://img.shields.io/badge/Marketplace-Wise%20Tools-purple.svg)](https://mcpmarket.com/sellers/wisetools)
-[![License](https://img.shields.io/badge/License-Commercial-orange.svg)](#license)
 
-> **Supercharge Claude, Cursor, and AI agents with autonomous ad intelligence.** Search, scrape, and deconstruct competitor ad campaigns, winning hooks, angles, and landing page funnels directly from Adsparo.
+> **Open source and free.** Let Claude, Cursor or any MCP agent search the Adsparo ad library and pull back copy, advertisers, landing pages and dates. It drives a dedicated Chromium window through your own Adsparo login.
 
----
-
-### 🛒 Official Release & Agent Skill
-
-The complete **Adsparo MCP Server** and the accompanying **Ad Intelligence Competitor Spy Skill** are distributed officially via Wise Tools:
-
-👉 **[Instant Download on Gumroad ($29)](https://wisetools.gumroad.com/l/adsparo-mcp-toolkit)** (Card, Apple Pay, PayPal)  
-👉 **[Storefront on MCP Market](https://mcpmarket.com/sellers/wisetools)**
----
-
-## ⚡ Key Capabilities
-
-* **Targeted Ad Search:** Query competitor campaigns by keywords, advertiser page titles, or destination landing page links.
-* **Granular Market Filters:** Filter by country (`BR`, `US`, `GB`, etc.), language, media format (Video / Image), active date ranges, and min/max total ad variations.
-* **Hook & Angle Extraction:** Automatically isolate headlines, opening lines, pain points, and call-to-actions (CTAs) for your creative team.
-* **Funnel Forensics:** Trace advertiser destination URLs, tracking parameters (Shopify, ClickBank, Hotmart), and advertorial/VSL structures.
-* **Safe Local Session Management:** Operates through a dedicated, isolated Chromium instance via Playwright. Cookies and sessions stay strictly local on your machine — credentials are never transmitted to LLM providers.
-* **Anti-Injection Guardrails:** Scraped ad copy and links are treated as untrusted data payloads to prevent prompt injections during synthesis.
+🇧🇷 [Em português](#-em-português) · ☕ [Support the project](#-support-the-project)
 
 ---
 
-## 🏗️ Architecture
+## ⚡ What it does
 
-```
-┌─────────────────────────────────┐
-│     AI Agent (Claude / Cursor)  │
-└────────────────┬────────────────┘
-                 │ MCP JSON-RPC (stdio)
-┌────────────────▼────────────────┐
-│       Adsparo MCP Server        │
-└────────────────┬────────────────┘
-                 │ Playwright Automation
-┌────────────────▼────────────────┐
-│      Dedicated Chromium         │
-│  (Isolated Profile & Cookies)   │
-└────────────────┬────────────────┘
-                 │ Authenticated Session
-┌────────────────▼────────────────┐
-│       Adsparo Platform          │
-└─────────────────────────────────┘
+- **Ad search.** Look up ads by copy, page title or destination URL.
+- **Filters.** Filter by country, language, media type (video or image), date range, min/max ad count, category, platform and technology. The available options are read from your account.
+- **Grouping.** Loaded ads are grouped by advertiser domain, with the ad counts and dates the site shows.
+- **Details and evidence.** Open an ad's details (destination URL, advertiser, full copy) and save local screenshots.
+- **Local session.** It uses its own Chromium profile, not your personal browser. Cookies stay on your machine and are never returned to the model.
+- **Safe defaults.**
+  - Calls run one at a time.
+  - A search or "Load More" waits at least 3 seconds after the previous one.
+  - CAPTCHA and expired logins are left to you.
+  - Scraped text is treated as untrusted data.
+
+This server collects data and gives no advice. The playbook that turns the results into analysis is the paid [Ad Intelligence skill](#-the-ad-intelligence-skill-paid).
+
+---
+
+## 📦 Install
+
+Requires **Node.js 22+**, an **Adsparo account**, and a graphical session so the browser window can open.
+
+```bash
+git clone https://github.com/b0r1sOm4g0/adsparo-mcp.git
+cd adsparo-mcp
+npm ci
+npx playwright install chromium
 ```
 
+### Connect it to your agent
+
+**Claude Code**
+
+```bash
+claude mcp add --scope user adsparo node "$(pwd)/server.mjs"
+```
+
+**Claude Desktop / Cursor / Windsurf**: add to the MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`…):
+
+```json
+{
+  "mcpServers": {
+    "adsparo": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/adsparo-mcp/server.mjs"]
+    }
+  }
+}
+```
+
+On Linux, some stdio clients don't pass the display variables. If the window doesn't open, add `"env": { "DISPLAY": ":1", "WAYLAND_DISPLAY": "wayland-1", "XDG_RUNTIME_DIR": "/run/user/1000" }`, adjusted to your session.
+
+### Optional: prefill the login
+
+```bash
+cp .env.example .env   # set ADSPARO_LOGIN and ADSPARO_PASS
+```
+
+The server only uses these values to fill in the two login fields on your machine. It never submits the form and never sends them to the model.
+
 ---
 
-## 🛠️ Tool Specifications
-
-The MCP server exposes the following specialized tools:
+## 🛠️ Tools
 
 | Tool | Purpose |
 | :--- | :--- |
-| `adsparo_open` | Launches dedicated browser instance and manages authenticated session. |
-| `adsparo_status` | Reports browser state, authentication status, and last active query. |
-| `adsparo_filters` | Discovers real filter options (categories, platforms, technologies). |
-| `adsparo_search` | Executes targeted search with complete filtering and sorting. |
-| `adsparo_next` | Triggers pagination ("Load More") to harvest subsequent ad batches. |
-| `adsparo_collect` | Reads and groups loaded ads by advertiser domain and longevity. |
-| `adsparo_details` | Inspects full ad card details, destination URLs, and creative assets. |
-| `adsparo_screenshot` | Captures authenticated viewport evidence locally. |
-| `adsparo_pause` / `adsparo_resume` | Facilitates manual intervention (CAPTCHAs, filters) without losing session. |
-| `adsparo_window` | Minimizes or restores browser window during agent execution. |
-| `adsparo_close` | Safely terminates automation while preserving persistent login. |
+| `adsparo_open` | Opens the dedicated window. Run it again after you log in to save the session. |
+| `adsparo_status` | Reports the window, login, pause and last search. Never shows cookies or passwords. |
+| `adsparo_filters` | Reads the filter options available in your account. |
+| `adsparo_search` | Applies filters and runs a search (`query`, `search_by`, `country`, `language`, `media_type`, `sort_by`, `date_range`, `min_ads`/`max_ads`, `limit` ≤ 100). |
+| `adsparo_next` | Clicks "Load More" once. |
+| `adsparo_collect` | Re-reads the loaded ads, grouped by domain. |
+| `adsparo_details` | Opens an ad's details in a temporary tab. |
+| `adsparo_screenshot` | Saves a local screenshot as evidence. |
+| `adsparo_pause` / `adsparo_resume` | Hands control to you (for CAPTCHA or manual filtering) and takes it back. |
+| `adsparo_window` | Minimizes or restores the window. |
+| `adsparo_close` | Closes the browser and keeps the session. |
+
+Example `adsparo_search` input:
+
+```json
+{ "query": "receitas", "search_by": "description", "country": "BR", "language": "pt",
+  "sort_by": "totalads", "sort_direction": "desc", "date_range": "All time", "limit": 8 }
+```
 
 ---
 
-## 🤖 Pairing with the "Ad Intelligence" Skill
+## 🔒 Session & privacy
 
-When paired with the **Wise Tools Ad Intelligence Skill** on MCP Market, your agent doesn't just pull data — it acts as a senior media buyer:
-1. Identifies the prevailing hook archetype (Negative Urgency, Curiosity Gap, Counter-Intuitive, Social Proof).
-2. Generates ready-to-use Swipe Files and copy adaptations for your product.
-3. Rates competitor campaigns by scalability (ads running 30+ days = scaled winner).
+Local data lives in `~/.local/share/adsparo-mcp/` (mode `0700`):
 
----
+- `browser-profile/` is the automation's own Chromium profile.
+- `session.json` (mode `0600`) is your authenticated session. **It's a credential.** Don't commit it or share it with an AI.
+- `evidence/` holds screenshots, which may show account data.
 
-## 🔒 Security & Privacy
+Optional variables:
 
-* **Credentials:** Username and password can be loaded via local `.env` only to prefill login fields. The server never outputs passwords or auth cookies to the AI model.
-* **Session Storage:** Saved with strict local filesystem permissions (`0600`) inside `~/.local/share/adsparo-mcp/`.
-* **Rate Limiting:** Enforces polite request intervals to prevent account flags or rate limits.
+- `ADSPARO_DATA_DIR`: another data directory.
+- `ADSPARO_CHROMIUM_PATH`: a custom Chromium.
+- `ADSPARO_HEADLESS=1`: run with no window. This needs a valid saved session, and authenticated searches have not been tested in headless mode.
 
----
+Run only one instance per data directory.
 
-## ⚖️ Legal Disclaimer
-
-This repository and the Adsparo MCP server are unofficial tools developed independently by Wise Tools. This software is not affiliated, endorsed, authorized, or certified by Adsparo. Users are solely responsible for adhering to Adsparo's Terms of Service and respecting platform usage guidelines.
+Ad counts and how long an ad has been running are signals, not proof of sales, profit or ROAS.
 
 ---
 
-## 📦 Distribution & Support
+## 🧠 The Ad Intelligence skill (paid)
 
-Maintained with ❤️ by **Wise Tools**.  
-Direct Checkout: [wisetools.gumroad.com/l/adsparo-mcp-toolkit](https://wisetools.gumroad.com/l/adsparo-mcp-toolkit)  
-Storefront: [mcpmarket.com/sellers/wisetools](https://mcpmarket.com/sellers/wisetools)
+The **Ad Intelligence Competitor Spy** skill turns the raw results into a media buyer's analysis:
+
+- It classifies hook archetypes and maps funnels and advertisers that run several pages to one domain.
+- It rates how scaled each campaign looks, keeping evidence apart from hypothesis.
+- It writes swipe-file adaptations for your offer.
+
+It works in Claude Code, Codex and Cursor, and the package includes a setup guide.
+
+👉 **[Get the skill on Gumroad](https://wisetools.gumroad.com/l/adsparo-mcp-toolkit)** · [Storefront on MCP Market](https://mcpmarket.com/sellers/wisetools)
+
+Buying the skill is optional: the MCP server above stays free.
+
+---
+
+## ☕ Support the project
+
+If this server saved you time, you can chip in any amount.
+
+**Pix (Brazil)**: key `pix@jonashm.com`
+
+<img src="assets/pix-qr.png" alt="Pix QR code" width="200">
+
+Pix copy-and-paste code:
+
+```
+00020126370014br.gov.bcb.pix0115pix@jonashm.com5204000053039865802BR5910Jonas Melo6009SAO PAULO62070503***630494F8
+```
+
+Bug reports and PRs are welcome too: open an issue.
+
+---
+
+## 🇧🇷 Em português
+
+Servidor MCP **aberto e grátis**. Seu agente (Claude Code, Cursor, Codex) pesquisa a biblioteca do Adsparo e recebe a copy completa, o anunciante, o link de destino e as datas de cada anúncio. Ele usa uma janela própria do Chromium com o **seu** login. Precisa de Node 22+ e de uma conta no Adsparo.
+
+```bash
+git clone https://github.com/b0r1sOm4g0/adsparo-mcp.git && cd adsparo-mcp
+npm ci && npx playwright install chromium
+claude mcp add --scope user adsparo node "$(pwd)/server.mjs"
+```
+
+A skill **Ad Intelligence**, que transforma os resultados em análise de ganchos, funis e swipe file, é vendida à parte. Se o servidor te ajudou, manda um Pix de qualquer valor para `pix@jonashm.com` (QR acima).
+
+---
+
+## ⚖️ Legal
+
+Independent, unofficial tool by **Wise Tools**. It is not affiliated with, endorsed or certified by Adsparo. You are responsible for following Adsparo's Terms of Service and the limits of your account.
+
+Released under the [MIT License](LICENSE).
