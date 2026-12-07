@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adsparo MCP: competitor ad intelligence for AI agents</title>
+  <meta name="description" content="Open-source MCP server for Adsparo ad intelligence: let Claude, Cursor or Codex search competitor ads. MIT.">
+  <link rel="canonical" href="https://adsparo-mcp.jonashm.com/">
+  <link rel="icon" type="image/png" sizes="128x128" href="icon-128.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1117">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adsparo MCP">
+  <meta property="og:title" content="Adsparo MCP: competitor ad intelligence for AI agents">
+  <meta property="og:description" content="Open-source MCP server for Adsparo ad intelligence: let Claude, Cursor or Codex search competitor ads. MIT.">
+  <meta property="og:url" content="https://adsparo-mcp.jonashm.com/">
+  <meta property="og:image" content="https://adsparo-mcp.jonashm.com/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Adsparo MCP: competitor ad intelligence for Claude and AI agents. Unofficial integration.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --accent: #e9105d; --bar: linear-gradient(#e9105d, #e9105d); }</style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="tile"><img src="icon-128.png" width="104" height="104" alt="Adsparo icon"></div>
+      <h1>Adsparo MCP</h1>
+      <p class="tagline">Competitor ad intelligence for Claude &amp; AI agents.</p>
+      <div class="pills">
+        <span class="pill ok">Open source · MIT · Free</span>
+        <span class="pill">Unofficial integration</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/b0r1sOm4g0/adsparo-mcp">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View on GitHub
+        </a>
+        <a class="btn" href="#install">Install</a>
+        <a class="btn" href="#skill">Ad Intelligence skill ($9)</a>
+      </div>
+      <p class="lead">
+        Let Claude, Cursor or any MCP agent search the Adsparo ad library and pull back copy, advertisers,
+        landing pages and dates. It drives a dedicated Chromium window through <strong>your own Adsparo login</strong>.
+      </p>
+    </header>
+
+    <section id="features">
+      <p class="kicker">What it does</p>
+      <h2>Search competitor ads from your agent</h2>
+      <p class="intro">This server collects data and gives no advice. The playbook that turns the results into analysis is the paid <a href="#skill">Ad Intelligence skill</a>.</p>
+      <div class="cards">
+        <div class="card"><h3>Ad search</h3><p>Look up ads by copy, page title or destination URL.</p></div>
+        <div class="card"><h3>Filters</h3><p>Country, language, media type, date range, min/max ad count, category, platform and technology, read from your account.</p></div>
+        <div class="card"><h3>Grouping</h3><p>Loaded ads are grouped by advertiser domain, with the ad counts and dates the site shows.</p></div>
+        <div class="card"><h3>Details and evidence</h3><p>Open an ad's details (destination URL, advertiser, full copy) and save local screenshots.</p></div>
+        <div class="card"><h3>Local session</h3><p>Its own Chromium profile, not your personal browser. Cookies stay on your machine and are never returned to the model.</p></div>
+        <div class="card"><h3>Safe defaults</h3><p>One call at a time, at least 3&nbsp;s between searches, and CAPTCHA or expired logins are left to you. Scraped text is treated as untrusted data.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <p class="kicker">Install</p>
+      <h2>Up and running in a few minutes</h2>
+      <p class="intro">Requires <strong>Node.js 22+</strong>, an <strong>Adsparo account</strong>, and a graphical session so the browser window can open.</p>
+<pre><code>git clone https://github.com/b0r1sOm4g0/adsparo-mcp.git
+cd adsparo-mcp
+npm ci
+npx playwright install chromium</code></pre>
+      <h3>Claude Code</h3>
+<pre><code>claude mcp add --scope user adsparo node "$(pwd)/server.mjs"</code></pre>
+      <h3>Claude Desktop, Cursor, Windsurf</h3>
+<pre><code>{
+  "mcpServers": {
+    "adsparo": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/adsparo-mcp/server.mjs"]
+    }
+  }
+}</code></pre>
+      <p class="intro" style="margin:0">Linux display variables, the optional login prefill and the other settings are in the <a href="https://github.com/b0r1sOm4g0/adsparo-mcp#-install">README</a>.</p>
+    </section>
+
+    <section id="tools">
+      <p class="kicker">Tools</p>
+      <h2>What your agent can call</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>adsparo_open</code></td><td>Opens the dedicated window. Run it again after you log in to save the session.</td></tr>
+            <tr><td><code>adsparo_status</code></td><td>Reports the window, login, pause and last search. Never shows cookies or passwords.</td></tr>
+            <tr><td><code>adsparo_filters</code></td><td>Reads the filter options available in your account.</td></tr>
+            <tr><td><code>adsparo_search</code></td><td>Applies filters and runs a search (query, country, language, media type, sort, date range, ad count, up to 100 results).</td></tr>
+            <tr><td><code>adsparo_next</code></td><td>Clicks "Load More" once.</td></tr>
+            <tr><td><code>adsparo_collect</code></td><td>Re-reads the loaded ads, grouped by domain.</td></tr>
+            <tr><td><code>adsparo_details</code></td><td>Opens an ad's details in a temporary tab.</td></tr>
+            <tr><td><code>adsparo_screenshot</code></td><td>Saves a local screenshot as evidence.</td></tr>
+            <tr><td><code>adsparo_pause</code> / <code>adsparo_resume</code></td><td>Hands control to you (for CAPTCHA or manual filtering) and takes it back.</td></tr>
+            <tr><td><code>adsparo_window</code></td><td>Minimizes or restores the window.</td></tr>
+            <tr><td><code>adsparo_close</code></td><td>Closes the browser and keeps the session.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <p class="kicker">Session &amp; privacy</p>
+      <h2>Your login stays on your machine</h2>
+      <ul class="plain">
+        <li>Local data lives in <code>~/.local/share/adsparo-mcp/</code> (mode <code>0700</code>).</li>
+        <li><strong><code>session.json</code> is a credential.</strong> Don't commit it or share it with an AI.</li>
+        <li>Screenshots in <code>evidence/</code> may show account data.</li>
+        <li>Ad counts and how long an ad has been running are signals, not proof of sales, profit or ROAS.</li>
+      </ul>
+    </section>
+
+    <section id="skill">
+      <div class="offer">
+        <div>
+          <p class="kicker">Optional, paid</p>
+          <h2>The Ad Intelligence skill</h2>
+          <p>Turns the raw results into a media buyer's analysis: hook archetypes, funnels and advertisers that run several pages to one domain,
+             how scaled each campaign looks (evidence kept apart from hypothesis), and swipe-file adaptations for your offer.
+             Works in Claude Code, Codex and Cursor. The MCP server stays free.</p>
+        </div>
+        <a class="btn primary" href="https://wisetools.gumroad.com/l/adsparo-mcp-toolkit">Get it on Gumroad · $9</a>
+      </div>
+    </section>
+
+    <section id="support">
+      <p class="kicker">Support the project</p>
+      <div class="pix">
+        <img src="pix-qr.png" width="168" height="168" alt="Pix QR code">
+        <div>
+          <h2>Saved you time?</h2>
+          <p class="intro" style="margin-bottom:8px">Chip in any amount by Pix (Brazil): key <code>pix@jonashm.com</code>.
+             Bug reports and pull requests are welcome too: <a href="https://github.com/b0r1sOm4g0/adsparo-mcp/issues">open an issue</a>.</p>
+          <p class="intro" style="margin:0" lang="pt-BR">🇧🇷 Servidor MCP aberto e grátis: seu agente pesquisa a biblioteca do Adsparo e recebe copy, anunciante, link de destino e datas, usando o <strong>seu</strong> login.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Independent, unofficial tool by <strong>Wise Tools</strong>. Not affiliated with, endorsed or certified by Adsparo.
+       Adsparo's name and logo belong to Adsparo and are used only to identify the integration.
+       You are responsible for following Adsparo's Terms of Service and the limits of your account.</p>
+    <p>Released under the <a href="https://github.com/b0r1sOm4g0/adsparo-mcp/blob/main/LICENSE">MIT License</a>
+       · Made by <a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a> · <a href="https://wisetools.gumroad.com/">Wise Tools storefront</a></p>
+  </footer>
+</body>
+</html>
