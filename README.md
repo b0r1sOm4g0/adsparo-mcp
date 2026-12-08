@@ -4,6 +4,7 @@
 [![Runtime](https://img.shields.io/badge/Node.js-22+-green.svg)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Storefront](https://img.shields.io/badge/Storefront-Wise%20Tools-purple.svg)](https://wisetools.gumroad.com/)
+[![Skill BR](https://img.shields.io/badge/Skill%20BR-R%24%2036%20%C2%B7%20Pix%20ou%20cart%C3%A3o-009c3b.svg)](https://pay.cakto.com.br/p7ewzsk_1422223)
 
 > **Open source and free.** Let Claude, Cursor or any MCP agent search the Adsparo ad library and pull back copy, advertisers, landing pages and dates. It drives a dedicated Chromium window through your own Adsparo login.
 
@@ -129,6 +130,8 @@ It works in Claude Code, Codex and Cursor, and the package includes a setup guid
 
 👉 **[Get the skill on Gumroad ($9)](https://wisetools.gumroad.com/l/adsparo-mcp-toolkit)** · [Wise Tools storefront](https://wisetools.gumroad.com/)
 
+🇧🇷 **In Brazil:** [buy the Portuguese edition in BRL (R$ 36, Pix or card) on Cakto](https://pay.cakto.com.br/p7ewzsk_1422223). It includes the server and a setup guide in Portuguese.
+
 Buying the skill is optional: the MCP server above stays free.
 
 ---
@@ -161,7 +164,11 @@ npm ci && npx playwright install chromium
 claude mcp add --scope user adsparo node "$(pwd)/server.mjs"
 ```
 
-A skill **Ad Intelligence**, que transforma os resultados em análise de ganchos, funis e swipe file, é vendida à parte. Se o servidor te ajudou, manda um Pix de qualquer valor para `pix@jonashm.com` (QR acima).
+A skill **Ad Intelligence** transforma os resultados em análise de ganchos, funis e swipe file. A edição em português vem com o servidor e um guia de instalação passo a passo.
+
+👉 **[Comprar a skill por R$ 36 (Pix ou cartão)](https://pay.cakto.com.br/p7ewzsk_1422223)**
+
+A skill é opcional: o servidor continua grátis. Se ele te ajudou, também dá pra mandar um Pix de qualquer valor para `pix@jonashm.com` (QR acima).
 
 ---
 
