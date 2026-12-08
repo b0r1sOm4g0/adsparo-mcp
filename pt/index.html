@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adsparo MCP: inteligência de anúncios concorrentes para agentes de IA</title>
+  <meta name="description" content="Servidor MCP open-source para inteligência de anúncios no Adsparo: deixa o Claude, Cursor ou Codex pesquisarem anúncios de concorrentes. MIT.">
+  <link rel="canonical" href="https://adsparo-mcp.jonashm.com/pt/">
+  <link rel="alternate" hreflang="pt-BR" href="https://adsparo-mcp.jonashm.com/pt/">
+  <link rel="alternate" hreflang="en" href="https://adsparo-mcp.jonashm.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://adsparo-mcp.jonashm.com/">
+  <link rel="icon" type="image/png" sizes="128x128" href="../icon-128.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1117">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adsparo MCP">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Adsparo MCP: inteligência de anúncios concorrentes para agentes de IA">
+  <meta property="og:description" content="Servidor MCP open-source para inteligência de anúncios no Adsparo: deixa o Claude, Cursor ou Codex pesquisarem anúncios de concorrentes. MIT.">
+  <meta property="og:url" content="https://adsparo-mcp.jonashm.com/pt/">
+  <meta property="og:image" content="https://adsparo-mcp.jonashm.com/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Adsparo MCP: inteligência de anúncios concorrentes para Claude e agentes de IA. Integração não oficial.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../style.css">
+  <style>:root { --accent: #e9105d; --bar: linear-gradient(#e9105d, #e9105d); }</style>
+</head>
+<body>
+  <main>
+    <nav class="topbar" aria-label="Idioma">
+      <div class="lang-switch">
+        <span class="active" aria-current="page">PT-BR</span>
+        <a href="../en/" data-set-lang="en" hreflang="en" lang="en">EN</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="tile"><img src="../icon-128.png" width="104" height="104" alt="Ícone do Adsparo"></div>
+      <h1>Adsparo MCP</h1>
+      <p class="tagline">Inteligência de anúncios concorrentes para Claude e agentes de IA.</p>
+      <div class="pills">
+        <span class="pill ok">Código aberto · MIT · Grátis</span>
+        <span class="pill">Integração não oficial</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/b0r1sOm4g0/adsparo-mcp">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          Ver no GitHub
+        </a>
+        <a class="btn" href="#install">Instalar</a>
+        <a class="btn" href="#skill">Skill Ad Intelligence (US$ 9)</a>
+      </div>
+      <p class="lead">
+        Deixa o Claude, o Cursor ou qualquer agente MCP pesquisar a biblioteca de anúncios do Adsparo e trazer copy, anunciantes,
+        páginas de destino e datas. Ele controla uma janela dedicada do Chromium usando <strong>o teu próprio login do Adsparo</strong>.
+      </p>
+    </header>
+
+    <section id="features">
+      <p class="kicker">O que faz</p>
+      <h2>Pesquisa anúncios de concorrentes direto do teu agente</h2>
+      <p class="intro">Este servidor só coleta os dados e não dá recomendações. O playbook que transforma os resultados em análise é a skill paga <a href="#skill">Ad Intelligence</a>.</p>
+      <div class="cards">
+        <div class="card"><h3>Busca de anúncios</h3><p>Pesquisa anúncios por copy, título da página ou URL de destino.</p></div>
+        <div class="card"><h3>Filtros</h3><p>País, idioma, tipo de mídia, período, mínimo/máximo de anúncios, categoria, plataforma e tecnologia, lidos direto da tua conta.</p></div>
+        <div class="card"><h3>Agrupamento</h3><p>Os anúncios carregados são agrupados por domínio do anunciante, com as contagens e datas exibidas pelo site.</p></div>
+        <div class="card"><h3>Detalhes e evidências</h3><p>Abre os detalhes de um anúncio (URL de destino, anunciante, copy completa) e salva prints locais.</p></div>
+        <div class="card"><h3>Sessão local</h3><p>Perfil próprio do Chromium, separado do teu navegador pessoal. Os cookies ficam na tua máquina e nunca são devolvidos ao modelo.</p></div>
+        <div class="card"><h3>Padrões seguros</h3><p>Uma chamada por vez, pelo menos 3&nbsp;s entre buscas, e CAPTCHA ou login expirado ficam contigo. O texto coletado é tratado como dado não confiável.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <p class="kicker">Instalação</p>
+      <h2>Funcionando em poucos minutos</h2>
+      <p class="intro">Precisa de <strong>Node.js 22+</strong>, uma <strong>conta no Adsparo</strong> e uma sessão gráfica pra janela do navegador poder abrir.</p>
+<pre><code>git clone https://github.com/b0r1sOm4g0/adsparo-mcp.git
+cd adsparo-mcp
+npm ci
+npx playwright install chromium</code></pre>
+      <h3>Claude Code</h3>
+<pre><code>claude mcp add --scope user adsparo node "$(pwd)/server.mjs"</code></pre>
+      <h3>Claude Desktop, Cursor, Windsurf</h3>
+<pre><code>{
+  "mcpServers": {
+    "adsparo": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/adsparo-mcp/server.mjs"]
+    }
+  }
+}</code></pre>
+      <p class="intro" style="margin:0">Variáveis de display no Linux, preenchimento opcional de login e outras configurações estão no <a href="https://github.com/b0r1sOm4g0/adsparo-mcp#-install">README</a>.</p>
+    </section>
+
+    <section id="tools">
+      <p class="kicker">Ferramentas</p>
+      <h2>O que teu agente pode chamar</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ferramenta</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td><code>adsparo_open</code></td><td>Abre a janela dedicada. Roda de novo depois que tu fizer login pra salvar a sessão.</td></tr>
+            <tr><td><code>adsparo_status</code></td><td>Mostra o estado da janela, login, pausa e última busca. Nunca expõe cookies nem senhas.</td></tr>
+            <tr><td><code>adsparo_filters</code></td><td>Lê as opções de filtro disponíveis na tua conta.</td></tr>
+            <tr><td><code>adsparo_search</code></td><td>Aplica filtros e executa uma busca (termo, país, idioma, tipo de mídia, ordenação, período, contagem de anúncios, até 100 resultados).</td></tr>
+            <tr><td><code>adsparo_next</code></td><td>Clica em "Load More" uma vez.</td></tr>
+            <tr><td><code>adsparo_collect</code></td><td>Relê os anúncios carregados, agrupados por domínio.</td></tr>
+            <tr><td><code>adsparo_details</code></td><td>Abre os detalhes de um anúncio numa aba temporária.</td></tr>
+            <tr><td><code>adsparo_screenshot</code></td><td>Salva um print local como evidência.</td></tr>
+            <tr><td><code>adsparo_pause</code> / <code>adsparo_resume</code></td><td>Passa o controle pra ti (pra CAPTCHA ou filtro manual) e retoma depois.</td></tr>
+            <tr><td><code>adsparo_window</code></td><td>Minimiza ou restaura a janela.</td></tr>
+            <tr><td><code>adsparo_close</code></td><td>Fecha o navegador e mantém a sessão salva.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <p class="kicker">Sessão e privacidade</p>
+      <h2>Teu login fica na tua máquina</h2>
+      <ul class="plain">
+        <li>Os dados locais ficam em <code>~/.local/share/adsparo-mcp/</code> (permissão <code>0700</code>).</li>
+        <li><strong><code>session.json</code> é uma credencial.</strong> Não commita esse arquivo nem compartilha com nenhuma IA.</li>
+        <li>Os prints em <code>evidence/</code> podem mostrar dados da conta.</li>
+        <li>Quantidade de anúncios e tempo no ar são sinais, não prova de vendas, lucro ou ROAS.</li>
+      </ul>
+    </section>
+
+    <section id="skill">
+      <div class="offer">
+        <div>
+          <p class="kicker">Opcional, pago</p>
+          <h2>A skill Ad Intelligence</h2>
+          <p>Transforma os resultados brutos numa análise de gestor de tráfego: arquétipos de gancho, funis e anunciantes rodando várias páginas pro mesmo domínio,
+             quão escalada cada campanha parece estar (separando evidência de hipótese) e adaptações de swipe file pra tua oferta.
+             Funciona no Claude Code, Codex e Cursor. O servidor MCP continua grátis.</p>
+        </div>
+        <a class="btn primary" href="https://wisetools.gumroad.com/l/adsparo-mcp-toolkit">Ver no Gumroad · US$ 9</a>
+      </div>
+    </section>
+
+    <section id="support">
+      <p class="kicker">Apoie o projeto</p>
+      <div class="pix">
+        <img src="../pix-qr.png" width="168" height="168" alt="QR code do Pix">
+        <div>
+          <h2>Te poupou tempo?</h2>
+          <p class="intro" style="margin:0">Contribui com qualquer valor via Pix: chave <code>pix@jonashm.com</code>.
+             Relatos de bug e pull requests também são bem-vindos: <a href="https://github.com/b0r1sOm4g0/adsparo-mcp/issues">abre uma issue</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ferramenta independente e não oficial da <strong>Wise Tools</strong>. Sem afiliação, endosso ou certificação do Adsparo.
+       O nome e o logo do Adsparo pertencem ao Adsparo e são usados apenas para identificar a integração.
+       Tu é responsável por seguir os Termos de Serviço do Adsparo e os limites da tua conta.</p>
+    <p>Distribuído sob a <a href="https://github.com/b0r1sOm4g0/adsparo-mcp/blob/main/LICENSE">Licença MIT</a>
+       · Feito por <a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a> · <a href="https://wisetools.gumroad.com/">Loja da Wise Tools</a></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-set-lang]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        try { localStorage.setItem('lang', el.getAttribute('data-set-lang')); } catch (e) {}
+        if (window.location.search || window.location.hash) {
+          el.setAttribute('href', el.getAttribute('href').split('?')[0].split('#')[0] + window.location.search + window.location.hash);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
