@@ -84,6 +84,7 @@ td { color: var(--muted); }
 .offer { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
          background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
 .offer p { color: var(--muted); margin: 0; }
+.offer p.offer-alt { margin-top: 12px; font-size: 14px; }
 .note { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--accent); background: rgba(110,118,129,.12);
         border-radius: 0 8px 8px 0; color: var(--muted); font-size: 15px; }
 .pix { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
