@@ -3,8 +3,10 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { AdsparoBrowser } from './browser.mjs';
+import { startUiServer, openInSystemBrowser } from './ui.mjs';
 
 const browser = new AdsparoBrowser();
+let uiServer = null;
 const server = new McpServer({ name: 'adsparo-local', version: '1.0.0' });
 const text = value => ({ content: [{ type: 'text', text: JSON.stringify(value, null, 2) }] });
 function register(name, description, inputSchema, action) {
@@ -58,11 +60,38 @@ register('adsparo_window', 'Minimiza ou restaura a janela exclusiva sem usar mou
   state: z.enum(['normal', 'minimized', 'maximized']).default('normal'),
 }, ({ state }) => browser.window(state));
 register('adsparo_close', 'Fecha somente o navegador da automação; preserva login no perfil privado.', {}, () => browser.close());
+register('adsparo_ui', 'Inicia e abre a interface visual HTML no localhost para explorar anúncios coletados, clusters de domínio e dossiês.', {
+  port: z.number().int().refine(p => p === 0 || (p >= 1024 && p <= 65535), 'port deve ser 0 ou 1024..65535').default(47812),
+  open_browser: z.boolean().default(true),
+  paths: z.array(z.string()).max(10).default([]),
+}, async ({ port, open_browser, paths }) => {
+  if (!uiServer) {
+    try {
+      uiServer = await startUiServer({ port, browser, extraPaths: paths });
+    } catch (err) {
+      if (err?.code === 'EADDRINUSE') {
+        const probe = await fetch(`http://127.0.0.1:${port}/api/status`, { signal: AbortSignal.timeout(1500) }).catch(() => null);
+        if (probe?.ok) {
+          const url = `http://127.0.0.1:${port}`;
+          if (open_browser) openInSystemBrowser(url);
+          return { url, already_running: true, message: `Interface já ativa em ${url}.` };
+        }
+        uiServer = await startUiServer({ port: 0, browser, extraPaths: paths });
+      } else {
+        throw err;
+      }
+    }
+  }
+  if (open_browser) openInSystemBrowser(uiServer.url);
+  return { url: uiServer.url, port: uiServer.port, live_enabled: true };
+});
 
 server.server.onclose = () => {
+  uiServer?.close().catch(() => {});
   browser.exclusive(() => browser.close()).catch(error => console.error(error.message));
 };
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => {
+  uiServer?.close().catch(() => {});
   browser.exclusive(() => browser.close()).finally(() => process.exit(0));
 });
 await server.connect(new StdioServerTransport());

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adsparo MCP · Spy Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.8-3.8"/>
+            <circle cx="11" cy="11" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Adsparo MCP <span class="brand-tag">Spy Workbench</span></div>
+          <div class="brand-sub" data-i18n="subtitle">Painel local de inteligência competitiva</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="select-wrap" title="Selecionar coleta">
+          <span class="sr-only" data-i18n="selectRun">Coleta</span>
+          <select id="runSelect" class="control-select"></select>
+        </label>
+
+        <label class="btn btn-secondary file-btn">
+          <input id="fileInput" type="file" accept=".json,application/json" multiple hidden>
+          <span data-i18n="importJson">+ Importar JSON</span>
+        </label>
+
+        <button id="liveToggleBtn" class="btn btn-secondary" type="button">
+          <span class="status-dot" id="liveDot"></span>
+          <span id="liveBtnLabel">Ao Vivo</span>
+        </button>
+
+        <button id="anonBtn" class="btn btn-ghost" type="button" title="Ocultar domínios/links para prints">
+          <span data-i18n="privacyOff">Privado: Off</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" class="lang-btn active">PT</button>
+          <button type="button" data-lang="en" class="lang-btn">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="livePanel" class="live-panel hidden" aria-label="Busca ao vivo no Adsparo">
+      <div class="live-panel-head">
+        <div>
+          <strong data-i18n="liveSearchTitle">Busca ao vivo no Adsparo</strong>
+          <span id="liveStatusText" class="muted"></span>
+        </div>
+        <div class="live-panel-actions">
+          <button id="liveOpenBtn" class="btn btn-secondary btn-sm" type="button" data-i18n="openChromium">Abrir / Conferir Chromium</button>
+          <button id="liveNextBtn" class="btn btn-secondary btn-sm" type="button" data-i18n="loadMore">Load More</button>
+        </div>
+      </div>
+      <form id="liveSearchForm" class="live-form">
+        <input id="qText" type="text" placeholder="Palavra-chave, página ou domínio..." required>
+        <select id="qSearchBy">
+          <option value="description">Copy (description)</option>
+          <option value="p_title">Página (p_title)</option>
+          <option value="cta_link">URL destino (cta_link)</option>
+        </select>
+        <input id="qCountry" type="text" value="BR" maxlength="4" placeholder="País (BR, US)">
+        <input id="qLang" type="text" value="pt" maxlength="5" placeholder="Idioma (pt, en)">
+        <select id="qMedia">
+          <option value="">Toda mídia</option>
+          <option value="1">Vídeo</option>
+          <option value="2">Imagem</option>
+        </select>
+        <select id="qRange">
+          <option value="Last 30 Days">Last 30 Days</option>
+          <option value="Last 7 Days">Last 7 Days</option>
+          <option value="Last 3 Days">Last 3 Days</option>
+          <option value="This Year">This Year</option>
+          <option value="All time">All time</option>
+        </select>
+        <select id="qSort">
+          <option value="totalads">Maior nº de ads</option>
+          <option value="date_updated">Atualizado recente</option>
+          <option value="date_found">Descoberto recente</option>
+        </select>
+        <input id="qMinAds" type="number" min="1" max="998" value="3" title="Mínimo de anúncios">
+        <button id="liveRunBtn" class="btn btn-primary" type="submit" data-i18n="runSearch">Pesquisar</button>
+      </form>
+    </section>
+
+    <section class="kpi-strip" id="kpiStrip">
+      <article class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiAds">Anúncios carregados</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-meta" id="kpiMediaSplit">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiScaled">Escalados (10+ ads)</div>
+        <div class="kpi-value accent" id="kpiScaled">0</div>
+        <div class="kpi-meta" id="kpiScaledPct">—</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label" data-i18n="kpiDomains">Domínios únicos</div>
+        <div class="kpi-value" id="kpiDomains">0</div>
+        <div class="kpi-meta" id="kpiPagesCount">—</div>
+      </article>
+      <article class="kpi-card kpi-alert">
+        <div class="kpi-label" data-i18n="kpiMulti">Alertas Multi-Página</div>
+        <div class="kpi-value" id="kpiMulti">0</div>
+        <div class="kpi-meta" data-i18n="kpiMultiHint">Domínios com 2+ páginas anunciando</div>
+      </article>
+    </section>
+
+    <nav class="tabs-bar" aria-label="Visualizações">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="grid" type="button">
+          <span data-i18n="tabCreatives">Criativos</span>
+          <span class="tab-count" id="countGrid">0</span>
+        </button>
+        <button class="tab-btn" data-tab="domains" type="button">
+          <span data-i18n="tabDomains">Clusters de Domínio</span>
+          <span class="tab-count" id="countDomains">0</span>
+        </button>
+        <button class="tab-btn" data-tab="dossier" type="button">
+          <span data-i18n="tabDossier">Swipe File & Dossiê</span>
+          <span class="tab-count" id="countSwipe">0</span>
+        </button>
+      </div>
+      <div class="run-meta-badge" id="runMetaBadge"></div>
+    </nav>
+
+    <section class="filter-bar" id="filterBar">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Filtrar por gancho, copy, página, domínio ou ID...">
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Formato">
+        <button class="chip active" data-media="all" type="button" data-i18n="all">Todos</button>
+        <button class="chip" data-media="video" type="button" data-i18n="video">Vídeo</button>
+        <button class="chip" data-media="image" type="button" data-i18n="image">Imagem</button>
+      </div>
+
+      <div class="pill-group" role="group" aria-label="Escala">
+        <button class="chip active" data-min="0" type="button" data-i18n="scaleAll">Qualquer escala</button>
+        <button class="chip" data-min="4" type="button">4+ ads</button>
+        <button class="chip" data-min="10" type="button">10+ ads</button>
+        <button class="chip" data-min="20" type="button">20+ ads</button>
+      </div>
+
+      <button id="multiOnlyBtn" class="chip toggle-chip" type="button" data-i18n="multiOnly">Multi-Página</button>
+      <button id="favOnlyBtn" class="chip toggle-chip" type="button" data-i18n="favOnly">★ Favoritos</button>
+
+      <button id="domainFilterPill" class="chip domain-pill hidden" type="button"></button>
+
+      <select id="sortSelect" class="control-select sort-select">
+        <option value="ads_desc">Ordenar: Maior escala (ads)</option>
+        <option value="recent_desc">Ordenar: Visto por último</option>
+        <option value="found_asc">Ordenar: Mais antigo (longevidade)</option>
+        <option value="domain_asc">Ordenar: Domínio (A–Z)</option>
+      </select>
+    </section>
+
+    <main class="main-content">
+      <section id="view-grid" class="view-pane active">
+        <div id="cardsGrid" class="cards-grid"></div>
+        <div id="emptyGrid" class="empty-state hidden">
+          <p data-i18n="emptyState">Nenhum anúncio corresponde aos filtros atuais.</p>
+          <button id="resetFiltersBtn" class="btn btn-secondary" type="button" data-i18n="resetFilters">Limpar filtros</button>
+        </div>
+      </section>
+
+      <section id="view-domains" class="view-pane">
+        <div id="domainsList" class="domains-list"></div>
+      </section>
+
+      <section id="view-dossier" class="view-pane">
+        <div class="dossier-layout">
+          <div class="panel swipe-panel">
+            <div class="panel-head">
+              <div>
+                <h2 data-i18n="swipeTitle">Swipe File & Anotações (5 Camadas)</h2>
+                <p class="muted" data-i18n="swipeSub">Marque os melhores criativos com ★ e classifique gancho, mecanismo e funil.</p>
+              </div>
+              <div class="panel-actions">
+                <button id="copySkillPromptBtn" class="btn btn-primary btn-sm" type="button" data-i18n="copyPrompt">Copiar prompt p/ Skill</button>
+                <button id="exportSwipeMdBtn" class="btn btn-secondary btn-sm" type="button" data-i18n="exportMd">Exportar .md</button>
+              </div>
+            </div>
+            <div id="swipeList" class="swipe-list"></div>
+          </div>
+
+          <div class="panel report-panel">
+            <div class="panel-head">
+              <div>
+                <h2 data-i18n="dossierViewerTitle">Dossiê Ad Intelligence</h2>
+                <p class="muted" data-i18n="dossierViewerSub">Relatórios Markdown locais ou colados da skill ad-intelligence.</p>
+              </div>
+              <div class="panel-actions">
+                <select id="dossierSelect" class="control-select"></select>
+                <button id="newDossierBtn" class="btn btn-secondary btn-sm" type="button" data-i18n="pasteMd">Colar / Salvar .md</button>
+              </div>
+            </div>
+            <div id="dossierEditor" class="dossier-editor hidden">
+              <input id="dossierTitleInput" type="text" placeholder="nome-do-dossie (ex.: organizacao-casa)">
+              <textarea id="dossierMarkdownInput" rows="8" placeholder="Cole aqui o dossiê Markdown gerado pela skill Ad Intelligence..."></textarea>
+              <div class="dossier-editor-actions">
+                <button id="saveDossierBtn" class="btn btn-primary btn-sm" type="button">Salvar Dossiê</button>
+                <button id="cancelDossierBtn" class="btn btn-ghost btn-sm" type="button">Cancelar</button>
+              </div>
+            </div>
+            <article id="dossierRender" class="markdown-body"></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span data-i18n="disclaimer">Dados raspados do Adsparo são evidência não confiável; quantidade de anúncios e tempo ativo são sinais, não prova de lucro ou ROAS.</span>
+    </footer>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="detailDrawer" class="drawer hidden" aria-label="Inspeção de anúncio">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker" id="drawerKicker">AD ID</div>
+        <h2 id="drawerTitle">—</h2>
+      </div>
+      <button id="drawerCloseBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="drop-box" data-i18n="dropHint">Solte o arquivo .json do Adsparo aqui</div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

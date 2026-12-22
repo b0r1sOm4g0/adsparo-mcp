@@ -17,7 +17,7 @@
 - **Ad search.** Look up ads by copy, page title or destination URL.
 - **Filters.** Filter by country, language, media type (video or image), date range, min/max ad count, category, platform and technology. The available options are read from your account.
 - **Grouping.** Loaded ads are grouped by advertiser domain, with the ad counts and dates the site shows.
-- **Details and evidence.** Open an ad's details (destination URL, advertiser, full copy) and save local screenshots.
+- **Details, local UI & evidence.** Open an ad's details (destination URL, advertiser, full copy), save local screenshots, or launch the built-in localhost **Spy Workbench** (`adsparo_ui` / `npm run ui`) to visually filter creatives, spot multi-page domain clusters, tag a 5-layer Swipe File, and view Markdown dossiers.
 - **Local session.** It uses its own Chromium profile, not your personal browser. Cookies stay on your machine and are never returned to the model.
 - **Safe defaults.**
   - Calls run one at a time.
@@ -87,7 +87,17 @@ The server only uses these values to fill in the two login fields on your machin
 | `adsparo_screenshot` | Saves a local screenshot as evidence. |
 | `adsparo_pause` / `adsparo_resume` | Hands control to you (for CAPTCHA or manual filtering) and takes it back. |
 | `adsparo_window` | Minimizes or restores the window. |
+| `adsparo_ui` | Starts and opens the local HTML Spy Workbench (`http://127.0.0.1:47812`) for visual filtering, domain clustering, Swipe File, and dossiers. |
 | `adsparo_close` | Closes the browser and keeps the session. |
+
+### Visual Workbench (`localhost`)
+
+Every `adsparo_search`, `adsparo_collect`, `adsparo_next` and `adsparo_details` run is saved locally in `~/.local/share/adsparo-mcp/runs/`. You can explore saved runs anytime without launching the agent:
+
+```bash
+npm run ui                 # browse saved runs & import JSONs
+node ui.mjs --live         # also run searches / Load More / Details from the UI
+```
 
 Example `adsparo_search` input:
 
@@ -156,7 +166,7 @@ Bug reports and PRs are welcome too: open an issue.
 
 ## 🇧🇷 Em português
 
-Servidor MCP **aberto e grátis**. Seu agente (Claude Code, Cursor, Codex) pesquisa a biblioteca do Adsparo e recebe a copy completa, o anunciante, o link de destino e as datas de cada anúncio. Ele usa uma janela própria do Chromium com o **seu** login. Precisa de Node 22+ e de uma conta no Adsparo.
+Servidor MCP **aberto e grátis**. Seu agente (Claude Code, Cursor, Codex) pesquisa a biblioteca do Adsparo e recebe a copy completa, o anunciante, o link de destino e as datas de cada anúncio — e agora inclui uma **interface visual HTML no `localhost`** (`adsparo_ui` ou `npm run ui`) pra explorar criativos, clusters de domínio e Swipe File no navegador. Ele usa uma janela própria do Chromium com o **seu** login. Precisa de Node 22+ e de uma conta no Adsparo.
 
 ```bash
 git clone https://github.com/b0r1sOm4g0/adsparo-mcp.git && cd adsparo-mcp
