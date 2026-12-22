@@ -69,7 +69,7 @@
         <div class="card"><h3>Ad search</h3><p>Look up ads by copy, page title or destination URL.</p></div>
         <div class="card"><h3>Filters</h3><p>Country, language, media type, date range, min/max ad count, category, platform and technology, read from your account.</p></div>
         <div class="card"><h3>Grouping</h3><p>Loaded ads are grouped by advertiser domain, with the ad counts and dates the site shows.</p></div>
-        <div class="card"><h3>Details and evidence</h3><p>Open an ad's details (destination URL, advertiser, full copy) and save local screenshots.</p></div>
+        <div class="card"><h3>Details, local UI &amp; evidence</h3><p>Open an ad's details, save local screenshots, or launch the built-in localhost <strong>Spy Workbench</strong> (<code>adsparo_ui</code> / <code>npm run ui</code>) with creative cards, domain clusters and Swipe File.</p></div>
         <div class="card"><h3>Local session</h3><p>Its own Chromium profile, not your personal browser. Cookies stay on your machine and are never returned to the model.</p></div>
         <div class="card"><h3>Safe defaults</h3><p>One call at a time, at least 3&nbsp;s between searches, and CAPTCHA or expired logins are left to you. Scraped text is treated as untrusted data.</p></div>
       </div>
@@ -94,6 +94,9 @@ npx playwright install chromium</code></pre>
     }
   }
 }</code></pre>
+      <h3>Localhost visual workbench (optional)</h3>
+<pre><code>npm run ui                 # browse saved runs &amp; import JSONs
+node ui.mjs --live         # run search, Load More and Details from the UI</code></pre>
       <p class="intro" style="margin:0">Linux display variables, the optional login prefill and the other settings are in the <a href="https://github.com/b0r1sOm4g0/adsparo-mcp#-install">README</a>.</p>
     </section>
 
@@ -114,6 +117,7 @@ npx playwright install chromium</code></pre>
             <tr><td><code>adsparo_screenshot</code></td><td>Saves a local screenshot as evidence.</td></tr>
             <tr><td><code>adsparo_pause</code> / <code>adsparo_resume</code></td><td>Hands control to you (for CAPTCHA or manual filtering) and takes it back.</td></tr>
             <tr><td><code>adsparo_window</code></td><td>Minimizes or restores the window.</td></tr>
+            <tr><td><code>adsparo_ui</code></td><td>Starts and opens the localhost HTML Spy Workbench (<code>http://127.0.0.1:47812</code>) for creative filtering, domain clusters, Swipe File and dossiers.</td></tr>
             <tr><td><code>adsparo_close</code></td><td>Closes the browser and keeps the session.</td></tr>
           </tbody>
         </table>

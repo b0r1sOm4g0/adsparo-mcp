@@ -69,7 +69,7 @@
         <div class="card"><h3>Busca de anúncios</h3><p>Pesquisa anúncios por copy, título da página ou URL de destino.</p></div>
         <div class="card"><h3>Filtros</h3><p>País, idioma, tipo de mídia, período, mínimo/máximo de anúncios, categoria, plataforma e tecnologia, lidos direto da tua conta.</p></div>
         <div class="card"><h3>Agrupamento</h3><p>Os anúncios carregados são agrupados por domínio do anunciante, com as contagens e datas exibidas pelo site.</p></div>
-        <div class="card"><h3>Detalhes e evidências</h3><p>Abre os detalhes de um anúncio (URL de destino, anunciante, copy completa) e salva prints locais.</p></div>
+        <div class="card"><h3>Detalhes, UI local e evidências</h3><p>Abre os detalhes de um anúncio, salva prints locais ou sobe a interface visual no <code>localhost</code> (<code>adsparo_ui</code> / <code>npm run ui</code>) com cards, clusters de domínio e Swipe File.</p></div>
         <div class="card"><h3>Sessão local</h3><p>Perfil próprio do Chromium, separado do teu navegador pessoal. Os cookies ficam na tua máquina e nunca são devolvidos ao modelo.</p></div>
         <div class="card"><h3>Padrões seguros</h3><p>Uma chamada por vez, pelo menos 3&nbsp;s entre buscas, e CAPTCHA ou login expirado ficam contigo. O texto coletado é tratado como dado não confiável.</p></div>
       </div>
@@ -94,6 +94,9 @@ npx playwright install chromium</code></pre>
     }
   }
 }</code></pre>
+      <h3>Interface visual no localhost (opcional)</h3>
+<pre><code>npm run ui                 # explora coletas salvas e importa JSONs
+node ui.mjs --live         # busca, Load More e detalhes direto da tela</code></pre>
       <p class="intro" style="margin:0">Variáveis de display no Linux, preenchimento opcional de login e outras configurações estão no <a href="https://github.com/b0r1sOm4g0/adsparo-mcp#-install">README</a>.</p>
     </section>
 
@@ -114,6 +117,7 @@ npx playwright install chromium</code></pre>
             <tr><td><code>adsparo_screenshot</code></td><td>Salva um print local como evidência.</td></tr>
             <tr><td><code>adsparo_pause</code> / <code>adsparo_resume</code></td><td>Passa o controle pra ti (pra CAPTCHA ou filtro manual) e retoma depois.</td></tr>
             <tr><td><code>adsparo_window</code></td><td>Minimiza ou restaura a janela.</td></tr>
+            <tr><td><code>adsparo_ui</code></td><td>Inicia e abre a interface HTML no <code>localhost</code> (<code>http://127.0.0.1:47812</code>) para filtrar criativos, ver clusters de domínio, Swipe File e dossiês.</td></tr>
             <tr><td><code>adsparo_close</code></td><td>Fecha o navegador e mantém a sessão salva.</td></tr>
           </tbody>
         </table>
