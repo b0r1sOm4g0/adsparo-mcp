@@ -10,6 +10,8 @@
 
 🇧🇷 [Em português](#-em-português) · ☕ [Support the project](#-support-the-project)
 
+⭐ **Found it useful? [Star this repo](https://github.com/b0r1sOm4g0/adsparo-mcp)**: it's free and helps more people find the project.
+
 🏆 **Liked it? [Vote for it on mamãe virei dev](https://mamaevireidev.com.br/?p=jonashm-2)**, a ranking of projects by Brazilian devs — open the page and hit like, no sign-up.
 
 ---
@@ -192,6 +194,8 @@ A skill **Ad Intelligence** transforma os resultados em análise de ganchos, fun
 👉 **[Comprar a skill por R$ 36 (Pix ou cartão)](https://pay.cakto.com.br/p7ewzsk_1422223)**
 
 A skill é opcional: o servidor continua grátis. Se ele te ajudou, também dá pra mandar um Pix de qualquer valor para `pix@jonashm.com` (QR acima) ou USDT pela rede Solana (endereço acima).
+
+⭐ **Te ajudou? [Deixa uma estrela no repositório](https://github.com/b0r1sOm4g0/adsparo-mcp)**: é de graça e faz o projeto chegar em mais gente.
 
 🏆 **Curtiu? [Vota no ranking do mamãe virei dev](https://mamaevireidev.com.br/?p=jonashm-2)** — é só abrir a ficha e curtir, sem cadastro.
 
