@@ -152,9 +152,12 @@ Buying the skill is optional: the MCP server above stays free.
 
 If this server saved you time, you can chip in any amount.
 
-**Pix (Brazil)**: key `pix@jonashm.com`
-
-<img src="assets/pix-qr.png" alt="Pix QR code" width="200">
+<table>
+  <tr>
+    <td align="center"><strong>Pix (Brazil)</strong><br><br><img src="assets/pix-qr.png" alt="Pix QR code" width="180"><br><br><code>pix@jonashm.com</code></td>
+    <td align="center"><strong>USDT · Solana network</strong><br><br><img src="assets/usdt-solana-qr.png" alt="QR code of the USDT address on Solana" width="180"><br><br><code>8oxbot…zzFgUe</code></td>
+  </tr>
+</table>
 
 Pix copy-and-paste code:
 
