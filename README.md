@@ -10,6 +10,8 @@
 
 🇧🇷 [Em português](#-em-português) · ☕ [Support the project](#-support-the-project)
 
+🏆 **Liked it? [Vote for it on mamãe virei dev](https://mamaevireidev.com.br/?p=jonashm-2)**, a ranking of projects by Brazilian devs — open the page and hit like, no sign-up.
+
 ---
 
 ## ⚡ What it does
@@ -179,6 +181,8 @@ A skill **Ad Intelligence** transforma os resultados em análise de ganchos, fun
 👉 **[Comprar a skill por R$ 36 (Pix ou cartão)](https://pay.cakto.com.br/p7ewzsk_1422223)**
 
 A skill é opcional: o servidor continua grátis. Se ele te ajudou, também dá pra mandar um Pix de qualquer valor para `pix@jonashm.com` (QR acima).
+
+🏆 **Curtiu? [Vota no ranking do mamãe virei dev](https://mamaevireidev.com.br/?p=jonashm-2)** — é só abrir a ficha e curtir, sem cadastro.
 
 ---
 
