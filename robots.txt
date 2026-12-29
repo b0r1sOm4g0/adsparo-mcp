@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adsparo-mcp.jonashm.com/sitemap.xml

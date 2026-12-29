@@ -29,6 +29,100 @@
   <meta property="og:image:alt" content="Adsparo MCP: competitor ad intelligence for Claude and AI agents. Unofficial integration.">
   <meta name="twitter:card" content="summary_large_image">
 
+  <meta name="robots" content="max-image-preview:large">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://adsparo-mcp.jonashm.com/en/#webpage",
+   "url": "https://adsparo-mcp.jonashm.com/en/",
+   "name": "Adsparo MCP: competitor ad intelligence for AI agents",
+   "description": "Open-source MCP server for Adsparo ad intelligence: let Claude, Cursor or Codex search competitor ads. MIT.",
+   "inLanguage": "en",
+   "dateModified": "2026-12-29",
+   "about": {
+    "@id": "https://adsparo-mcp.jonashm.com/#software"
+   },
+   "author": {
+    "@id": "https://jonashm.com/#person"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Adsparo MCP free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The server is open source under the MIT license. You do need an Adsparo account, because searches run through your own login and follow the filters and limits of your account. The Ad Intelligence skill, which analyzes the results, is paid and optional."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which agents does it work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Clients that run local MCP servers, such as Claude Code, Claude Desktop, Cursor and Windsurf. It requires Node.js 22 or newer and a graphical session, because it opens a Chromium window."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the AI see my password or cookies?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. You log in through a dedicated Chromium window, and the session is saved in session.json on your machine. The server never returns cookies or passwords to the model."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it tell me which ads are profitable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Ad counts and time on air are signals that a campaign may be working, but they don't prove sales, profit or ROAS. The server collects the data and gives no advice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this an official Adsparo tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is an independent integration by Wise Tools, not affiliated with or endorsed by Adsparo. Following Adsparo's Terms of Service is up to whoever uses it."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://adsparo-mcp.jonashm.com/#software",
+   "name": "Adsparo MCP",
+   "description": "Open-source MCP server for Adsparo ad intelligence: let Claude, Cursor or Codex search competitor ads. MIT.",
+   "url": "https://adsparo-mcp.jonashm.com/en/",
+   "codeRepository": "https://github.com/b0r1sOm4g0/adsparo-mcp",
+   "license": "https://github.com/b0r1sOm4g0/adsparo-mcp/blob/main/LICENSE",
+   "image": "https://adsparo-mcp.jonashm.com/social-preview.png",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://jonashm.com/#person"
+   },
+   "programmingLanguage": "JavaScript",
+   "runtimePlatform": "Node.js 22+"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://jonashm.com/#person",
+   "name": "Jonas Melo",
+   "url": "https://jonashm.com",
+   "sameAs": [
+    "https://github.com/b0r1sOm4g0"
+   ]
+  }
+ ]
+}
+  </script>
+
   <link rel="stylesheet" href="../style.css">
   <style>:root { --accent: #e9105d; --bar: linear-gradient(#e9105d, #e9105d); }</style>
 </head>
@@ -59,7 +153,7 @@
         <a class="btn" href="#skill">Ad Intelligence skill ($9)</a>
       </div>
       <p class="lead">
-        Let Claude, Cursor or any MCP agent search the Adsparo ad library and pull back copy, advertisers,
+        Adsparo MCP is a free, open-source MCP server that lets Claude, Cursor or any MCP agent search the Adsparo ad library and pull back copy, advertisers,
         landing pages and dates. It drives a dedicated Chromium window through <strong>your own Adsparo login</strong>.
       </p>
       <p class="intro" style="margin:0">⭐ Found it useful? <a href="https://github.com/b0r1sOm4g0/adsparo-mcp">Star it on GitHub</a>: it's free and helps more people find the project.</p>
@@ -154,6 +248,16 @@ node ui.mjs --live         # run search, Load More and Details from the UI</code
       </div>
     </section>
 
+    <section id="faq">
+      <p class="kicker">Questions</p>
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open><summary><h3>Is Adsparo MCP free?</h3></summary><p>Yes. The server is open source under the MIT license. You do need an Adsparo account, because searches run through your own login and follow the filters and limits of your account. The Ad Intelligence skill, which analyzes the results, is paid and optional.</p></details>
+      <details class="faq"><summary><h3>Which agents does it work with?</h3></summary><p>Clients that run local MCP servers, such as Claude Code, Claude Desktop, Cursor and Windsurf. It requires Node.js 22 or newer and a graphical session, because it opens a Chromium window.</p></details>
+      <details class="faq"><summary><h3>Does the AI see my password or cookies?</h3></summary><p>No. You log in through a dedicated Chromium window, and the session is saved in <code>session.json</code> on your machine. The server never returns cookies or passwords to the model.</p></details>
+      <details class="faq"><summary><h3>Does it tell me which ads are profitable?</h3></summary><p>No. Ad counts and time on air are signals that a campaign may be working, but they don't prove sales, profit or ROAS. The server collects the data and gives no advice.</p></details>
+      <details class="faq"><summary><h3>Is this an official Adsparo tool?</h3></summary><p>No. It is an independent integration by Wise Tools, not affiliated with or endorsed by Adsparo. Following Adsparo's Terms of Service is up to whoever uses it.</p></details>
+    </section>
+
     <section id="support">
       <p class="kicker">Support the project</p>
       <h2>Saved you time?</h2>
@@ -181,7 +285,8 @@ node ui.mjs --live         # run search, Load More and Details from the UI</code
        Adsparo's name and logo belong to Adsparo and are used only to identify the integration.
        You are responsible for following Adsparo's Terms of Service and the limits of your account.</p>
     <p>Released under the <a href="https://github.com/b0r1sOm4g0/adsparo-mcp/blob/main/LICENSE">MIT License</a>
-       · Made by <a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a> · <a href="https://wisetools.gumroad.com/">Wise Tools storefront</a></p>
+       · Made by <a href="https://jonashm.com/en">Jonas Melo</a> (<a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a>) · <a href="https://wisetools.gumroad.com/">Wise Tools storefront</a></p>
+    <p>Other projects: <a href="https://focus-todo-mcp.jonashm.com/en/">Focus To-Do MCP</a> · <a href="https://earth.jonashm.com/en/">Earth Live Simulator</a> · <a href="https://skill-carousel-video.jonashm.com/en/">Skill Carousel Video</a> · <a href="https://skill-security-auditor.jonashm.com/en/">Skill Security Auditor</a></p>
   </footer>
 
   <script>

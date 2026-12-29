@@ -1,0 +1,25 @@
+# Adsparo MCP
+
+> Free, open-source (MIT) MCP server that lets Claude, Cursor and other MCP agents search the Adsparo ad library and return ad copy, advertisers, landing pages and dates. Unofficial integration by Wise Tools, made by Jonas Melo.
+
+- Requires Node.js 22+, an Adsparo account and a graphical session: it drives a dedicated Chromium window with the user's own login.
+- Works with clients that run local MCP servers: Claude Code, Claude Desktop, Cursor, Windsurf.
+- Session data stays on the user's machine; cookies and passwords are never returned to the model.
+- It collects data and gives no advice. Ad counts and time on air are signals, not proof of sales, profit or ROAS.
+- The Ad Intelligence skill, which analyzes the results, is a separate, optional paid product (US$ 9 on Gumroad, R$ 36 in Brazil).
+- Not affiliated with, endorsed or certified by Adsparo.
+
+## Pages
+
+- [English](https://adsparo-mcp.jonashm.com/en/)
+- [Português](https://adsparo-mcp.jonashm.com/pt/)
+- [Español](https://adsparo-mcp.jonashm.com/es/)
+
+## Source
+
+- [GitHub repository](https://github.com/b0r1sOm4g0/adsparo-mcp)
+- [README](https://raw.githubusercontent.com/b0r1sOm4g0/adsparo-mcp/main/README.md)
+
+## Author
+
+- [Jonas Melo](https://jonashm.com/en)
