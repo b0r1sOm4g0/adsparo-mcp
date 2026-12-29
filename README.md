@@ -162,6 +162,14 @@ Pix copy-and-paste code:
 00020126370014br.gov.bcb.pix0115pix@jonashm.com5204000053039865802BR5910Jonas Melo6009SAO PAULO62070503***630494F8
 ```
 
+**USDT (Solana network)**
+
+```
+8oxbottkuQHwvgp4Jp2KchnwMVVwFXcHLZhL4hzzFgUe
+```
+
+Use the Solana network only: funds sent through another network may be lost.
+
 Bug reports and PRs are welcome too: open an issue.
 
 ---
@@ -180,7 +188,7 @@ A skill **Ad Intelligence** transforma os resultados em análise de ganchos, fun
 
 👉 **[Comprar a skill por R$ 36 (Pix ou cartão)](https://pay.cakto.com.br/p7ewzsk_1422223)**
 
-A skill é opcional: o servidor continua grátis. Se ele te ajudou, também dá pra mandar um Pix de qualquer valor para `pix@jonashm.com` (QR acima).
+A skill é opcional: o servidor continua grátis. Se ele te ajudou, também dá pra mandar um Pix de qualquer valor para `pix@jonashm.com` (QR acima) ou USDT pela rede Solana (endereço acima).
 
 🏆 **Curtiu? [Vota no ranking do mamãe virei dev](https://mamaevireidev.com.br/?p=jonashm-2)** — é só abrir a ficha e curtir, sem cadastro.
 
